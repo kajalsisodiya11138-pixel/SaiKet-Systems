@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enjoy random jokes in Hindi and English with our bilingual joke generator.">
+    <title>JokeBox - Laugh Every Day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">😂 JokeBox</div>
+        <span class="tagline">A little laughter, every day!</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="hero-label">WELCOME TO JOKEBOX</span>
+            <h1>Ready to <span>Laugh?</span></h1>
+            <p>Your daily dose of happiness in Hindi and English.</p>
+        </section>
+
+        <section class="joke-card">
+
+            <div class="card-top">
+                <span class="category">RANDOM JOKE</span>
+
+                <select id="language">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                </select>
+            </div>
+
+            <div class="joke-content">
+                <div class="emoji">🤣</div>
+
+                <p id="jokeText">
+                    Your next laugh is just one click away!
+                </p>
+
+                <p id="jokePunchline"></p>
+            </div>
+
+            <p id="status" class="status">
+                Select your language and get a joke!
+            </p>
+
+            <button id="jokeButton">
+                😂 Get Another Joke
+            </button>
+
+        </section>
+
+        <footer>
+            Made with ❤️ for people who love to laugh.
+            <p>© 2026 JokeBox</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

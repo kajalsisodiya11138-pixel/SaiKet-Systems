@@ -1,0 +1,372 @@
+
+/* ==============================
+   1. GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7541d8;
+    --primary-dark: #6030bd;
+    --primary-light: #eee7ff;
+    --text-dark: #20243a;
+    --text-muted: #687086;
+    --border: #e5e2ed;
+    --panel-bg: #f3f5fc;
+    --white: #ffffff;
+    --danger: #dc3545;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #f7f8ff, #eeebfa);
+    color: var(--text-dark);
+    padding: 45px 20px;
+}
+
+/* ==============================
+   2. MAIN CONTAINER
+================================= */
+
+.calculator-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   3. MAIN CALCULATOR CARD
+================================= */
+
+.calculator-card {
+    background: var(--white);
+    border: 1.5px solid var(--primary);
+    border-radius: 20px;
+    padding: 45px;
+    box-shadow: 0 15px 45px rgba(50, 35, 100, 0.08);
+}
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+/* ==============================
+   4. LEFT FORM PANEL
+================================= */
+
+.calculator-form-panel h2,
+.result-section h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.panel-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 15px;
+    font-size: 15px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(117, 65, 216, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #a2a5b2;
+}
+
+#calculate-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7541d8, #6030bd);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(117, 65, 216, 0.25);
+}
+
+#calculate-btn:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   5. RIGHT RESULTS PANEL
+================================= */
+
+.result-section {
+    background: var(--panel-bg);
+    border-radius: 16px;
+    padding: 30px 25px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.result-section[hidden] {
+    display: none;
+}
+
+.result-section h2 {
+    margin-bottom: 22px;
+}
+
+/* Chart legend */
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 18px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.principal-dot {
+    background: var(--primary);
+}
+
+.interest-dot {
+    background: #111827;
+}
+
+/* Circular chart */
+
+.loan-chart {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: conic-gradient(#e5e2ed 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+}
+
+.chart-center {
+    width: 112px;
+    height: 112px;
+    background: var(--panel-bg);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.chart-center span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.chart-center strong {
+    font-size: 13px;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+/* EMI highlight */
+
+.emi-highlight {
+    margin: 20px 0;
+    padding: 17px;
+    background: var(--white);
+    border-radius: 12px;
+}
+
+.emi-highlight p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.emi-highlight h3 {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+/* Summary details */
+
+.summary-details {
+    margin-top: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 2px;
+    border-bottom: 1px solid #e1e4ef;
+    font-size: 13px;
+    text-align: left;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row span {
+    color: var(--text-muted);
+}
+
+.summary-row strong {
+    color: var(--text-dark);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   6. FOOTER
+================================= */
+
+.page-footer {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ==============================
+   7. ANIMATION
+================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   8. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 14px;
+    }
+
+    .calculator-card {
+        padding: 25px 18px;
+    }
+
+    .calculator-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .result-section {
+        padding: 25px 18px;
+    }
+
+    .loan-chart {
+        width: 170px;
+        height: 170px;
+    }
+
+    .chart-center {
+        width: 102px;
+        height: 102px;
+    }
+}
+
+@media (max-width: 380px) {
+    .summary-row {
+        font-size: 12px;
+    }
+
+    .emi-highlight h3 {
+        font-size: 23px;
+    }
+}

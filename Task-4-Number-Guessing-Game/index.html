@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fun number guessing game. Guess the secret number between 1 and 100!">
+    <title>Number Quest | Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-container">
+        <header class="game-header">
+            <div class="game-icon">🎯</div>
+            <p class="eyebrow">THE CHALLENGE BEGINS</p>
+            <h1>Number Quest</h1>
+            <p class="subtitle">Can you find the secret number?</p>
+        </header>
+
+        <section class="game-card">
+            <div class="range-label">SECRET NUMBER RANGE</div>
+            <div class="number-range">01 <span>—</span> 100</div>
+
+            <form id="guessForm">
+                <label for="guessInput">Enter your guess</label>
+                <div class="input-group">
+                    <input
+                        type="number"
+                        id="guessInput"
+                        min="1"
+                        max="100"
+                        placeholder="e.g. 42"
+                        required
+                    >
+                    <button type="submit" id="guessButton">Guess</button>
+                </div>
+            </form>
+
+            <p id="message" class="message" role="status" aria-live="polite">
+                Make your first guess to begin!
+            </p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-icon">🔢</span>
+                    <strong id="attempts">0</strong>
+                    <span>Attempts</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">📊</span>
+                    <strong id="remaining">∞</strong>
+                    <span>Keep trying</span>
+                </div>
+            </div>
+
+            <button type="button" id="restartButton" class="restart-button">
+                ↻ Start New Game
+            </button>
+        </section>
+
+        <footer>Think smart. Guess right. Have fun!</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

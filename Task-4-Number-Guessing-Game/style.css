@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #635bff;
+    --primary-dark: #5046e5;
+    --text: #20213a;
+    --muted: #777991;
+    --surface: #ffffff;
+    --background: #f4f5ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, #dedbff 0, transparent 30%),
+        radial-gradient(circle at 90% 90%, #d8f0ff 0, transparent 32%),
+        var(--background);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 510px;
+    text-align: center;
+}
+
+.game-header {
+    margin-bottom: 30px;
+}
+
+.game-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 23px;
+    background: white;
+    box-shadow: 0 12px 35px rgba(65, 59, 150, 0.12);
+    font-size: 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(36px, 8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.game-card {
+    padding: 34px 30px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    box-shadow: 0 22px 60px rgba(49, 46, 129, 0.11);
+}
+
+.range-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.number-range {
+    margin: 10px 0 28px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.number-range span {
+    color: #c4c3dc;
+    margin: 0 8px;
+}
+
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    padding: 0 17px;
+    border: 1.5px solid #e5e5f0;
+    border-radius: 12px;
+    outline: none;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.1);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#guessButton {
+    min-width: 105px;
+    padding: 0 20px;
+    color: white;
+    background: var(--primary);
+    border-radius: 12px;
+}
+
+#guessButton:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.message {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 22px 0;
+    padding: 12px;
+    border-radius: 12px;
+    color: #5550bc;
+    background: #f2f1ff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.message.success {
+    color: #13794d;
+    background: #e9f9f0;
+}
+
+.message.error {
+    color: #b54747;
+    background: #fff0f0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 17px 10px;
+    background: #f8f8fc;
+    border: 1px solid #eeeeF5;
+    border-radius: 14px;
+}
+
+.stat-icon {
+    font-size: 19px;
+}
+
+.stat-box strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+}
+
+.stat-box span:last-child {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.restart-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    color: var(--primary);
+    background: #efeeff;
+    border-radius: 12px;
+}
+
+.restart-button:hover {
+    color: white;
+    background: var(--primary);
+}
+
+button:focus-visible {
+    outline: 3px solid #aaa5ff;
+    outline-offset: 3px;
+}
+
+button:disabled,
+input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+footer {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 420px) {
+    .game-card {
+        padding: 27px 20px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #guessButton {
+        height: 50px;
+    }
+}

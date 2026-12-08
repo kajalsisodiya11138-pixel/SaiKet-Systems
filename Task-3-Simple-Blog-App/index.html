@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlogSpace - Write, publish and explore stories.">
+    <title>BlogSpace - Stories that matter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="#home" class="brand">BlogSpace<span>.</span></a>
+
+        <div class="header-search">
+            <span>⌕</span>
+            <input type="search" id="search-posts" placeholder="Search stories..." aria-label="Search stories">
+        </div>
+
+        <nav class="header-nav">
+            <a href="#home" class="nav-home">Home</a>
+            <button type="button" id="write-btn" class="write-button">＋ Write</button>
+            <div class="header-avatar" title="Blog Administrator">👤</div>
+        </nav>
+    </div>
+</header>
+
+<main class="page-container" id="home">
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <p class="eyebrow">A PLACE FOR YOUR IDEAS</p>
+            <h1>Stories that<br><em>matter.</em></h1>
+            <p class="hero-description">
+                Share your knowledge, express your thoughts and discover
+                interesting stories from your world.
+            </p>
+            <button type="button" id="start-writing-btn" class="hero-button">
+                Start writing <span>→</span>
+            </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="hero-circle"></div>
+            <div class="hero-letter">B</div>
+            <div class="hero-decoration">YOUR STORY<br>STARTS HERE.</div>
+        </div>
+    </section>
+
+    <section id="editor-section" class="editor-section" hidden>
+        <div class="editor-top">
+            <div>
+                <p class="eyebrow">YOUR CREATIVE SPACE</p>
+                <h2 id="editor-heading">Create a story</h2>
+            </div>
+            <button type="button" id="close-editor" class="close-editor" aria-label="Close editor">✕</button>
+        </div>
+
+        <form id="post-form">
+            <div class="cover-upload">
+                <input type="file" id="cover-image" accept="image/jpeg,image/png,image/webp" hidden>
+                <label for="cover-image" class="cover-upload-label">
+                    <span class="upload-symbol">＋</span>
+                    <strong>Add a cover image</strong>
+                    <small>JPG, PNG or WebP · Maximum 2 MB</small>
+                </label>
+                <div id="cover-preview" class="cover-preview" hidden>
+                    <img id="cover-preview-image" alt="Selected cover preview">
+                    <button type="button" id="remove-cover" class="remove-image">Remove image</button>
+                </div>
+            </div>
+
+            <div class="editor-fields">
+                <input
+                    type="text"
+                    id="post-title"
+                    name="title"
+                    placeholder="Your story title..."
+                    maxlength="100"
+                    required
+                >
+
+                <textarea
+                    id="post-subtitle"
+                    name="subtitle"
+                    placeholder="Add a subtitle (optional)..."
+                    maxlength="180"
+                    rows="2"
+                ></textarea>
+
+                <div class="editor-divider"></div>
+
+                <div class="editor-toolbar">
+                    <button type="button" id="insert-image-btn" title="Insert image in article">▧ Add image</button>
+                    <span>Write your story below</span>
+                    <input type="file" id="article-image" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+
+                <textarea
+                    id="post-content"
+                    name="content"
+                    placeholder="Once upon a time... Start writing your story here."
+                    maxlength="20000"
+                    rows="12"
+                    required
+                ></textarea>
+
+                <div class="editor-bottom">
+                    <span><span id="content-count">0</span>/20,000 characters</span>
+                    <span>Approx. <strong id="reading-time">1 min</strong> read</span>
+                </div>
+
+                <div id="article-images-preview" class="article-images-preview"></div>
+
+                <div class="editor-actions">
+                    <p id="form-message" role="alert" aria-live="polite"></p>
+                    <div>
+                        <button type="button" id="cancel-edit" class="cancel-button">Cancel</button>
+                        <button type="submit" id="publish-btn" class="publish-button">Publish story ↗</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="stories-section" id="stories">
+        <div class="stories-heading">
+            <div>
+                <p class="eyebrow">EXPLORE IDEAS</p>
+                <h2>Discover stories</h2>
+                <p>Fresh perspectives, personal experiences and ideas worth sharing.</p>
+            </div>
+            <div class="story-count"><span id="total-posts">0</span> stories</div>
+        </div>
+
+        <div id="posts-container" class="stories-grid">
+            <div id="empty-state" class="empty-state">
+                <div class="empty-symbol">✎</div>
+                <h3>Your reading journey starts here.</h3>
+                <p>Be the first to publish a story on BlogSpace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="article-view" class="article-view" hidden>
+        <button type="button" id="back-to-stories" class="back-button">← Back to stories</button>
+        <article id="article-detail"></article>
+    </section>
+
+    <footer class="site-footer">
+        <a href="#home" class="brand">BlogSpace<span>.</span></a>
+       
+        <small>© 2026 BlogSpace | Designed & Developed by Kajal Sisodiya</small>
+    </footer>
+
+</main>
+</body>
+</html>
